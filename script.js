@@ -38,7 +38,7 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('Intersec
 // GitHub contributions heatmap. On any failure the no-JS fallback link stays.
 async function renderContributions() {
   const section = document.getElementById('github-activity');
-  const card = section.querySelector('.gh-card');
+  const inner = section.querySelector('.gh-inner');
   const wrap = section.querySelector('.gh-wrap');
   const fallback = section.querySelector('.gh-fallback');
   const res = await fetch('https://github-contributions-api.jogruber.de/v4/johnfritzel?y=last');
@@ -138,7 +138,7 @@ async function renderContributions() {
     total.toLocaleString() + ' contributions in the last year';
   fallback.remove();
   wrap.appendChild(chart);
-  card.appendChild(legend);
+  inner.appendChild(legend);
 }
 
 renderContributions().catch(() => { /* fallback link remains visible */ });
