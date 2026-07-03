@@ -161,7 +161,6 @@ img { max-width: 100%; }
   object-fit: cover;
   border-radius: 50%;
   border: 1px solid var(--border);
-  filter: grayscale(1);
   margin-bottom: 32px;
 }
 
