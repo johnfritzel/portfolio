@@ -9,6 +9,7 @@
   --accent-contrast: #0a0a0a;  /* text on accent */
   --dot: rgba(255, 255, 255, 0.07);
   --nav-bg: rgba(10, 10, 10, 0.75);
+  --photo-glow: rgba(255, 255, 255, 0.1);
   --gh-0: rgba(255, 255, 255, 0.06);
   --gh-1: rgba(255, 255, 255, 0.24);
   --gh-2: rgba(255, 255, 255, 0.45);
@@ -26,6 +27,7 @@
   --accent-contrast: #ffffff;
   --dot: rgba(0, 0, 0, 0.07);
   --nav-bg: rgba(255, 255, 255, 0.75);
+  --photo-glow: rgba(0, 0, 0, 0.06);
   --gh-0: rgba(0, 0, 0, 0.06);
   --gh-1: rgba(0, 0, 0, 0.24);
   --gh-2: rgba(0, 0, 0, 0.45);
@@ -156,12 +158,15 @@ img { max-width: 100%; }
 }
 
 .hero-photo {
-  width: 160px;
-  height: 160px;
+  width: 168px;
+  height: 168px;
   object-fit: cover;
   border-radius: 50%;
   border: 1px solid var(--border);
-  margin-bottom: 32px;
+  outline: 1px solid var(--border);
+  outline-offset: 6px;
+  box-shadow: 0 0 90px var(--photo-glow);
+  margin-bottom: 36px;
 }
 
 .hero-name {
