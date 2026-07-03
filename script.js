@@ -38,6 +38,7 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('Intersec
 // GitHub contributions heatmap. On any failure the no-JS fallback link stays.
 async function renderContributions() {
   const section = document.getElementById('github-activity');
+  const card = section.querySelector('.gh-card');
   const wrap = section.querySelector('.gh-wrap');
   const fallback = section.querySelector('.gh-fallback');
   const res = await fetch('https://github-contributions-api.jogruber.de/v4/johnfritzel?y=last');
@@ -116,10 +117,28 @@ async function renderContributions() {
   chart.appendChild(daysCol);
   chart.appendChild(grid);
 
+  // Legend: Less [ ][ ][ ][ ][ ] More
+  const legend = document.createElement('div');
+  legend.className = 'gh-legend';
+  const less = document.createElement('span');
+  less.className = 'gh-legend-text';
+  less.textContent = 'Less';
+  legend.appendChild(less);
+  for (let level = 0; level <= 4; level += 1) {
+    const swatch = document.createElement('span');
+    swatch.className = 'gh-cell gh-level-' + level;
+    legend.appendChild(swatch);
+  }
+  const more = document.createElement('span');
+  more.className = 'gh-legend-text';
+  more.textContent = 'More';
+  legend.appendChild(more);
+
   document.getElementById('gh-total').textContent =
     total.toLocaleString() + ' contributions in the last year';
   fallback.remove();
   wrap.appendChild(chart);
+  card.appendChild(legend);
 }
 
 renderContributions().catch(() => { /* fallback link remains visible */ });

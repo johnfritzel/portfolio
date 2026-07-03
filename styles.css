@@ -10,11 +10,11 @@
   --dot: rgba(255, 255, 255, 0.07);
   --nav-bg: rgba(10, 10, 10, 0.75);
   --photo-glow: rgba(255, 255, 255, 0.1);
-  --gh-0: rgba(255, 255, 255, 0.06);
-  --gh-1: rgba(255, 255, 255, 0.22);
-  --gh-2: rgba(255, 255, 255, 0.40);
-  --gh-3: rgba(255, 255, 255, 0.62);
-  --gh-4: rgba(255, 255, 255, 0.85);
+  --gh-0: rgba(255, 255, 255, 0.05);
+  --gh-1: rgba(255, 255, 255, 0.30);
+  --gh-2: rgba(255, 255, 255, 0.50);
+  --gh-3: rgba(255, 255, 255, 0.72);
+  --gh-4: rgba(255, 255, 255, 0.95);
 }
 
 [data-theme="light"] {
@@ -28,11 +28,11 @@
   --dot: rgba(0, 0, 0, 0.07);
   --nav-bg: rgba(255, 255, 255, 0.75);
   --photo-glow: rgba(0, 0, 0, 0.06);
-  --gh-0: rgba(0, 0, 0, 0.08);
-  --gh-1: rgba(0, 0, 0, 0.24);
-  --gh-2: rgba(0, 0, 0, 0.42);
-  --gh-3: rgba(0, 0, 0, 0.62);
-  --gh-4: rgba(0, 0, 0, 0.82);
+  --gh-0: rgba(0, 0, 0, 0.06);
+  --gh-1: rgba(0, 0, 0, 0.30);
+  --gh-2: rgba(0, 0, 0, 0.52);
+  --gh-3: rgba(0, 0, 0, 0.74);
+  --gh-4: rgba(0, 0, 0, 0.92);
 }
 
 /* ---------- Base ---------- */
@@ -353,6 +353,20 @@ img { max-width: 100%; }
   gap: 3px;
   width: max-content;
 }
+
+.gh-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-end;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.gh-legend .gh-cell { width: 11px; height: 11px; }
+
+.gh-legend .gh-legend-text:first-child { margin-right: 2px; }
+.gh-legend .gh-legend-text:last-child { margin-left: 2px; }
 
 .gh-cell {
   width: 11px;
