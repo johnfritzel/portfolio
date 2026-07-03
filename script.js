@@ -40,8 +40,7 @@ async function renderContributions() {
   const section = document.getElementById('github-activity');
   const wrap = section.querySelector('.gh-wrap');
   const fallback = section.querySelector('.gh-fallback');
-  const year = new Date().getFullYear();
-  const res = await fetch('https://github-contributions-api.jogruber.de/v4/johnfritzel?y=' + year);
+  const res = await fetch('https://github-contributions-api.jogruber.de/v4/johnfritzel?y=last');
   if (!res.ok) throw new Error('contributions API returned ' + res.status);
   const data = await res.json();
   const days = data.contributions;
@@ -68,7 +67,7 @@ async function renderContributions() {
   }
 
   document.getElementById('gh-total').textContent =
-    total.toLocaleString() + ' contributions in ' + year;
+    total.toLocaleString() + ' contributions in the last year';
   fallback.remove();
   wrap.appendChild(grid);
 }
