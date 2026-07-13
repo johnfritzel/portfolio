@@ -113,28 +113,9 @@
     <section class="section" id="projects">
       <div class="section-inner reveal">
         <h2 class="section-heading">Projects</h2>
-        <div class="projects-grid">
-          <article class="project-card">
-            <h3 class="project-title">Coded Automation</h3>
-            <p class="project-desc">Pipelines, scripts, and API integrations built in Python and JavaScript that move data between systems and automate business processes end to end — scheduled jobs, data cleaning, and reporting handled without manual steps.</p>
-            <ul class="project-tags">
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>SQL</li>
-            </ul>
-            <a class="project-link" href="https://github.com/johnfritzel" target="_blank" rel="noopener">View on GitHub →</a>
-          </article>
-          <article class="project-card">
-            <h3 class="project-title">No-Code / Low-Code Automation</h3>
-            <p class="project-desc">Business-process workflows orchestrated in n8n and Power Automate — approvals, notifications, data syncs, and integrations between everyday tools, delivered without custom code and easy for teams to maintain.</p>
-            <ul class="project-tags">
-              <li>n8n</li>
-              <li>Power Automate</li>
-              <li>Power BI</li>
-            </ul>
-            <a class="project-link" href="https://github.com/johnfritzel" target="_blank" rel="noopener">View on GitHub →</a>
-          </article>
-        </div>
+        <div class="projects-tabs" id="projects-tabs" role="tablist" aria-label="Filter projects by category"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+        <a class="gh-fallback" id="projects-fallback" href="https://github.com/johnfritzel" target="_blank" rel="noopener" hidden>View my work on GitHub →</a>
       </div>
     </section>
 
