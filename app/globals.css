@@ -4,7 +4,10 @@
   --bg-elevated: #111111;
   --text: #f5f5f5;
   --text-muted: #a3a3a3;
+  --text-subtle: rgba(255, 255, 255, 0.6);
   --border: rgba(255, 255, 255, 0.12);
+  --tag-bg: rgba(255, 255, 255, 0.06);
+  --card-shadow: rgba(0, 0, 0, 0.35);
   --accent: #ffffff;           /* buttons/links invert target */
   --accent-contrast: #0a0a0a;  /* text on accent */
   --dot: rgba(255, 255, 255, 0.07);
@@ -22,7 +25,10 @@
   --bg-elevated: #fafafa;
   --text: #0a0a0a;
   --text-muted: #525252;
+  --text-subtle: rgba(0, 0, 0, 0.55);
   --border: rgba(0, 0, 0, 0.12);
+  --tag-bg: rgba(0, 0, 0, 0.05);
+  --card-shadow: rgba(0, 0, 0, 0.12);
   --accent: #0a0a0a;
   --accent-contrast: #ffffff;
   --dot: rgba(0, 0, 0, 0.07);
@@ -68,11 +74,11 @@ img { max-width: 100%; }
 .section { padding: 96px 0; }
 
 .section-heading {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--text-muted);
   margin-bottom: 44px;
 }
 
@@ -456,6 +462,13 @@ img { max-width: 100%; }
 
 .projects-view-all:hover { color: var(--text); }
 
+.projects-view-all .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.projects-view-all:hover .arrow { transform: translateX(4px); }
+
 /* ---------- Projects archive (grouped by topic) ---------- */
 .project-sections {
   display: flex;
@@ -485,21 +498,27 @@ img { max-width: 100%; }
   background: var(--bg-elevated);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 16px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
 }
 
 .project-card:hover {
-  border-color: var(--text-muted);
-  transform: translateY(-2px);
+  border-color: var(--text);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px var(--card-shadow);
 }
 
 /* No link to open, so don't imply the card is clickable. */
-.project-card--static:hover { transform: none; }
+.project-card--static:hover {
+  transform: none;
+  box-shadow: none;
+}
 
 .project-title { font-size: 1.3rem; font-weight: 500; }
 
-.project-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.75; }
+.project-desc { color: var(--text-subtle); font-size: 0.95rem; line-height: 1.6; }
 
 .project-tags {
   list-style: none;
@@ -509,10 +528,11 @@ img { max-width: 100%; }
 }
 
 .project-tags li {
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  padding: 4px 12px;
-  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 5px 11px;
+  background: var(--tag-bg);
   border-radius: 999px;
   color: var(--text-muted);
 }
@@ -527,6 +547,13 @@ img { max-width: 100%; }
 }
 
 .project-link:hover { border-bottom-color: var(--text); }
+
+.project-link .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.project-link:hover .arrow { transform: translateX(4px); }
 
 /* Primary link stretched over the whole card so the card is clickable. */
 .project-card-link::after {

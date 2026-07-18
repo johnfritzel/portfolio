@@ -22,7 +22,7 @@ export default function Home() {
           <h2 className="section-heading">Selected Work</h2>
           <ProjectGrid projects={showcase} />
           <Link href="/projects" className="projects-view-all">
-            View all projects →
+            View all projects <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

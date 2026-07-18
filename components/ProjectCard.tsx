@@ -17,7 +17,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         href={`/projects/${project.slug}`}
         aria-label={`${project.title}: View case study`}
       >
-        View case study →
+        View case study <span className="arrow" aria-hidden="true">→</span>
       </Link>
     </article>
   );
