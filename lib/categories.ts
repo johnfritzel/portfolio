@@ -11,19 +11,6 @@ export function labelFor(slug: string): string {
   return CATEGORY_LABELS[slug] || slug;
 }
 
-export interface Category {
-  slug: string;
-  label: string;
-}
-
-export function deriveCategories(projects: { category: string }[]): Category[] {
-  const seen: string[] = [];
-  for (const project of projects) {
-    if (!seen.includes(project.category)) seen.push(project.category);
-  }
-  return seen.map((slug) => ({ slug, label: labelFor(slug) }));
-}
-
 export interface CategoryGroup<T> {
   slug: string;
   label: string;
