@@ -1,10 +1,11 @@
 ---
-title: Text Automation Tool
-slug: text-automation-tool
+title: JustCall Campaigner
+slug: justcall-campaigner
 category: coded-app
 summary: "A Windows desktop app for running bulk SMS and MMS campaigns through JustCall. It pulls contacts from a CSV or Google Sheet, personalizes every message, paces the sends to stay inside API rate limits, then validates delivery and posts a Slack recap. Built so one person can reach hundreds of mineral owners in a few clicks instead of texting them by hand."
 tags: ["Python", "PySide6", "JustCall API", "Pipedrive", "Google Sheets", "Slack"]
 featured: true
+cover: /img/projects/justcall-campaigner/ui.png
 links:
   github: "https://github.com/johnfritzel/cm-text-automation-tool"
   demo: null
@@ -13,7 +14,7 @@ links:
 
 ## Overview
 
-Text Automation Tool is a Windows desktop app that a land and minerals team
+JustCall Campaigner is a Windows desktop app that a land and minerals team
 uses to run bulk SMS and MMS campaigns through JustCall. It reads a list of
 contacts from a CSV file or a Google Sheet, personalizes each message from a
 template, paces the sends so they stay inside JustCall's rate limits, and writes
@@ -22,6 +23,8 @@ delivered and post a formatted recap to Slack.
 
 The goal was to let one person send hundreds of personalized texts in a few
 clicks, safely, instead of pasting numbers and messages one at a time.
+
+![The JustCall Campaigner desktop app: load a contact list, write and preview the message, then send, with delivery validation and a Slack recap built in.](/img/projects/justcall-campaigner/ui.png)
 
 ## The Problem
 
