@@ -539,7 +539,12 @@ img { max-width: 100%; }
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 8px;
+  /* Reserve two rows so a single-row tag set aligns with the top row of a
+     wrapped one across cards. Two pills (line-height 1.6 x 0.72rem + 10px
+     padding) plus the 8px row gap. */
+  min-height: calc(2 * (1.152rem + 10px) + 8px);
 }
 
 .project-tags li {
