@@ -39,10 +39,10 @@ export const metadata: Metadata = {
 const themeBootstrapScript = `
 (function () {
   try {
-    if (localStorage.getItem('theme') !== 'dark') {
+    if (localStorage.getItem('theme') === 'light') {
       document.documentElement.dataset.theme = 'light';
     }
-  } catch (_) { document.documentElement.dataset.theme = 'light'; }
+  } catch (_) {}
 })();
 `;
 
