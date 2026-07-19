@@ -3,7 +3,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   'ghl': 'GHL',
   'power-automate': 'Power Automate',
   'coded-automation': 'Coded Automation',
-  'coded-app': 'Coded Apps',
+  'coded-app': 'Custom Code',
   'ai-engineering': 'AI Engineering',
 };
 
