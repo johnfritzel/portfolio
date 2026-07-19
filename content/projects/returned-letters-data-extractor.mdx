@@ -3,7 +3,7 @@ title: Returned Letters Data Extractor
 slug: returned-letters-data-extractor
 category: coded-app
 summary: "A Slack bot that reads returned mineral-rights letters for a land team. Drop a scanned PDF into a channel and it uses Google Gemini to pull out each addressee's name, address, serial number, and return reason, replies in the thread with the structured fields, and logs a row to Google Sheets. It turns minutes of hand-typing per letter into a few seconds of review."
-tags: ["Python", "Google Gemini", "Slack", "PySide6", "Google Sheets"]
+tags: ["Python", "Google Gemini", "Slack", "Google Sheets"]
 featured: true
 cover: /img/projects/returned-letters-data-extractor/app.png
 links:
@@ -83,8 +83,8 @@ installing it is a normal double-click.
   so no public webhook is needed.
 - **Google Gemini 2.5 Flash** for reading the scanned PDFs, with a **Pydantic**
   schema binding the model's output to the exact fields the team needs.
-- **PySide6** (Qt) for the tray-resident desktop app, with the bot running on a
-  background thread so the dashboard stays responsive.
+- A **tray-resident desktop app** with the bot running on a background thread so
+  the dashboard stays responsive.
 - **Google Sheets** for the append-only record of every extraction.
 - Packaged as a standalone **Windows executable** with a **PyInstaller** build and
   an **Inno Setup** per-user installer.

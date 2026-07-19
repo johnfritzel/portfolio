@@ -3,7 +3,7 @@ title: JustCall Campaigner
 slug: justcall-campaigner
 category: coded-app
 summary: "A Windows desktop app for running bulk SMS and MMS campaigns through JustCall. It pulls contacts from a CSV or Google Sheet, personalizes every message, paces the sends to stay inside API rate limits, then validates delivery and posts a Slack recap. Built so one person can reach hundreds of mineral owners in a few clicks instead of texting them by hand."
-tags: ["Python", "PySide6", "JustCall API", "Pipedrive", "Google Sheets", "Slack"]
+tags: ["Python", "JustCall API", "Pipedrive CRM", "Google Sheets", "Slack"]
 featured: true
 cover: /img/projects/justcall-campaigner/ui.png
 links:
@@ -71,16 +71,16 @@ copy or post to one or more Slack channels. Each sender number can be mapped to
 the channels it should report to, so the right team sees the right recap
 automatically.
 
-The tool also connects to Pipedrive to pull deal IDs, tying each text back to
+The tool also connects to Pipedrive CRM to pull deal IDs, tying each text back to
 the deal it belongs to for the team's pooling-order workflow.
 
 ## Tech Stack
 
-- **Python** with **PySide6** (Qt) for the desktop UI, sending on background
-  threads so the interface stays responsive during a campaign.
+- **Python** for the desktop UI, sending on background threads so the interface
+  stays responsive during a campaign.
 - **JustCall API** for SMS and MMS delivery, with adaptive rate limiting driven
   by the API's own rate-limit headers.
-- **Pipedrive** for deal data and **Google Sheets** for list input and result
+- **Pipedrive CRM** for deal data and **Google Sheets** for list input and result
   write-back.
 - **Cloudinary** for hosting the images sent as MMS.
 - **Slack** Incoming Webhooks for the per-campaign recaps.
