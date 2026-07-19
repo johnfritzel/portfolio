@@ -7,7 +7,7 @@
   --text-subtle: rgba(255, 255, 255, 0.6);
   --border: rgba(255, 255, 255, 0.12);
   --tag-bg: rgba(255, 255, 255, 0.06);
-  --card-shadow: rgba(0, 0, 0, 0.35);
+  --card-shadow: rgba(255, 255, 255, 0.16); /* white glow: dark bg swallows a black shadow */
   --accent: #ffffff;           /* buttons/links invert target */
   --accent-contrast: #0a0a0a;  /* text on accent */
   --dot: rgba(255, 255, 255, 0.07);
@@ -507,7 +507,7 @@ img { max-width: 100%; }
 .project-card:hover {
   border-color: var(--text);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px var(--card-shadow);
+  box-shadow: 0 20px 40px -10px var(--card-shadow);
 }
 
 /* No link to open, so don't imply the card is clickable. */
