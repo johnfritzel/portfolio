@@ -451,23 +451,48 @@ img { max-width: 100%; }
 .gh-fallback:hover { color: var(--text); }
 
 /* ---------- View all projects link ---------- */
-.projects-view-all {
-  display: inline-block;
-  margin-top: 28px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
+/* Breadth signal: category chips with counts, linking into the archive. */
+.projects-topic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
 }
 
-.projects-view-all:hover { color: var(--text); }
+.projects-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
 
-.projects-view-all .arrow {
+.projects-topic-chip:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.projects-topic-count {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-subtle);
+}
+
+.projects-view-all-btn {
+  margin-top: 28px;
+}
+
+.projects-view-all-btn .arrow {
   display: inline-block;
+  margin-left: 6px;
   transition: transform 0.2s ease;
 }
 
-.projects-view-all:hover .arrow { transform: translateX(4px); }
+.projects-view-all-btn:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Projects archive (grouped by topic) ---------- */
 .project-sections {
@@ -638,9 +663,28 @@ img { max-width: 100%; }
 .project-detail-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 14px;
   margin-top: 32px;
 }
+
+/* Non-interactive marker for private source repos (no dead-end link). */
+.project-link-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.project-link-private .lock-icon { flex-shrink: 0; }
+
+.project-link-private-note { color: var(--text-subtle); }
 
 .project-detail-body {
   max-width: 720px;

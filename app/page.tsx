@@ -5,11 +5,14 @@ import ProjectGrid from '@/components/ProjectGrid';
 import GitHubActivity from '@/components/GitHubActivity';
 import Reveal from '@/components/Reveal';
 import { getAllProjects } from '@/lib/projects';
+import { groupByCategory } from '@/lib/categories';
 
 export default function Home() {
   const projects = getAllProjects();
-  const featured = projects.filter((p) => p.featured);
-  const showcase = featured.length > 0 ? featured : projects.slice(0, 6);
+  const groups = groupByCategory(projects);
+  // One representative card per category (prefer a featured project), so the
+  // home grid signals breadth across disciplines instead of a flat top few.
+  const showcase = groups.map((g) => g.projects.find((p) => p.featured) ?? g.projects[0]);
 
   return (
     <main id="top">
@@ -21,8 +24,23 @@ export default function Home() {
         <div className="section-inner reveal">
           <h2 className="section-heading">Selected Work</h2>
           <ProjectGrid projects={showcase} />
-          <Link href="/projects" className="projects-view-all">
-            View all projects <span className="arrow" aria-hidden="true">→</span>
+
+          <nav className="projects-topic-nav" aria-label="Browse all work by area">
+            {groups.map((group) => (
+              <Link
+                key={group.slug}
+                href={`/projects#topic-${group.slug}`}
+                className="projects-topic-chip"
+              >
+                {group.label}
+                <span className="projects-topic-count">{group.projects.length}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <Link href="/projects" className="btn btn-secondary projects-view-all-btn">
+            View all {projects.length} projects{' '}
+            <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

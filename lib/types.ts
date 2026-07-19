@@ -2,6 +2,8 @@ export interface ProjectLinks {
   demo: string | null;
   github: string | null;
   video: string | null;
+  // Repos are private by default; set true to render a live "View on GitHub" link.
+  githubPublic?: boolean;
 }
 
 export interface ProjectFrontmatter {

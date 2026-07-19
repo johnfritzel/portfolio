@@ -7,12 +7,6 @@ import { labelFor } from '@/lib/categories';
 
 type Params = { params: Promise<{ slug: string }> };
 
-const LINK_ENTRIES: Array<[keyof NonNullable<ReturnType<typeof getProject>>['links'], string]> = [
-  ['demo', 'View live demo →'],
-  ['github', 'View on GitHub →'],
-  ['video', 'Watch video →'],
-];
-
 export function generateStaticParams() {
   return getProjectSlugs().map((slug) => ({ slug }));
 }
@@ -35,7 +29,17 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const { content } = await compileMDX({ source: project.content });
-  const links = LINK_ENTRIES.filter(([key]) => project.links?.[key]);
+  const { links } = project;
+
+  // Repos are private by default; only link out to GitHub when explicitly public.
+  const anchors: Array<{ href: string; label: string }> = [];
+  if (links?.demo) anchors.push({ href: links.demo, label: 'View live demo →' });
+  if (links?.github && links.githubPublic)
+    anchors.push({ href: links.github, label: 'View on GitHub →' });
+  if (links?.video) anchors.push({ href: links.video, label: 'Watch video →' });
+
+  const showPrivateRepo = Boolean(links?.github) && !links?.githubPublic;
+  const hasLinks = anchors.length > 0 || showPrivateRepo;
 
   return (
     <main>
@@ -46,19 +50,43 @@ export default async function ProjectPage({ params }: Params) {
         <p className="project-detail-category">{labelFor(project.category)}</p>
         <h1 className="project-detail-title">{project.title}</h1>
         <p className="project-detail-summary">{project.summary}</p>
-        {links.length > 0 && (
+        {hasLinks && (
           <div className="project-detail-links">
-            {links.map(([key, label]) => (
+            {anchors.map((link) => (
               <a
-                key={key}
+                key={link.label}
                 className="btn btn-secondary"
-                href={project.links[key] as string}
+                href={link.href}
                 target="_blank"
                 rel="noopener"
               >
-                {label}
+                {link.label}
               </a>
             ))}
+            {showPrivateRepo && (
+              <span
+                className="project-link-private"
+                title="Source is in a private repository. Available on request."
+              >
+                <svg
+                  className="lock-icon"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                Private repository
+                <span className="project-link-private-note"> · available on request</span>
+              </span>
+            )}
           </div>
         )}
       </div>
