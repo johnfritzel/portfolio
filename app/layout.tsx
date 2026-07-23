@@ -11,9 +11,9 @@ const inter = Inter({
   display: 'swap',
 });
 
-const title = 'John Fritzel Macalisang | AI Solutions Engineer';
+const title = 'John Fritzel Macalisang | AI Solutions Architect';
 const description =
-  'Portfolio of John Fritzel Macalisang, AI Solutions Engineer. Python, SQL, JavaScript, n8n, Power Automate, Zapier, Power BI, Git, Docker.';
+  'Portfolio of John Fritzel Macalisang, AI Solutions Architect. Python, SQL, JavaScript, n8n, Power Automate, Zapier, Power BI, Git, Docker.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(

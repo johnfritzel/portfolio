@@ -2,10 +2,9 @@
 title: Returned Letters Data Extractor
 slug: returned-letters-data-extractor
 category: coded-app
-summary: "A Slack bot that reads returned mineral-rights letters for a land team. Drop a scanned PDF into a channel and it uses Google Gemini to pull out each addressee's name, address, serial number, and return reason, replies in the thread with the structured fields, and logs a row to Google Sheets. It turns minutes of hand-typing per letter into a few seconds of review."
+summary: "A Slack bot that reads returned mineral-rights letters. Drop in a scanned PDF and Google Gemini extracts each addressee's details, replies in the thread, and logs a row to Google Sheets."
 tags: ["Python", "Google Gemini", "Slack", "Google Sheets"]
 featured: true
-cover: /img/projects/returned-letters-data-extractor/app.png
 links:
   github: "https://github.com/johnfritzel/cm-returned-letters-data-extractor"
   demo: null
@@ -61,6 +60,8 @@ one per addressee, and appends a matching row to the Google Sheet record. A
 successful run gets a ✅ reaction; a failure gets a ❌ with a short error note in
 the thread. If a message has several PDFs attached, the parent reaction only
 turns green once every one of them has finished.
+
+![A returned-letter PDF dropped in Slack, with the bot's threaded reply listing the addressee's name, mailing address, return reason, return date, and serial number.](/img/projects/returned-letters-data-extractor/slack-output.png)
 
 **It is resilient.** If Gemini returns a transient error, the bot keeps the 👀
 reaction and retries a few times, spaced minutes apart, before giving up, so a

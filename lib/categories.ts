@@ -1,3 +1,7 @@
+/** Maps each category slug to its display label. The KEY ORDER here is the
+ * canonical ordering used everywhere (home grid, archive sections, topic chips):
+ * reorder keys to reorder buckets, edit a value to rename a bucket (keep the slug
+ * so URLs and anchors survive), add a key to add a bucket. */
 export const CATEGORY_LABELS: Record<string, string> = {
   'n8n': 'n8n',
   'ghl': 'GHL',
@@ -7,6 +11,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   'ai-engineering': 'AI Engineering',
 };
 
+/** Display label for a slug, falling back to the raw slug if unknown. */
 export function labelFor(slug: string): string {
   return CATEGORY_LABELS[slug] || slug;
 }
@@ -17,6 +22,9 @@ export interface CategoryGroup<T> {
   projects: T[];
 }
 
+/** Groups projects by their `category`, ordered by `CATEGORY_LABELS` key order.
+ * Any category not listed there is appended after the known ones, in first-seen
+ * order. Within each group, the incoming project order is preserved. */
 export function groupByCategory<T extends { category: string }>(
   projects: T[],
 ): CategoryGroup<T>[] {

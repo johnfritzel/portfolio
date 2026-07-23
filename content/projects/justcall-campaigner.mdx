@@ -2,10 +2,9 @@
 title: JustCall Campaigner
 slug: justcall-campaigner
 category: coded-app
-summary: "A Windows desktop app for running bulk SMS and MMS campaigns through JustCall. It pulls contacts from a CSV or Google Sheet, personalizes every message, paces the sends to stay inside API rate limits, then validates delivery and posts a Slack recap. Built so one person can reach hundreds of mineral owners in a few clicks instead of texting them by hand."
+summary: "A desktop app for running bulk SMS and MMS campaigns through JustCall. It personalizes every message, paces sends to stay inside API rate limits, and posts a Slack recap."
 tags: ["Python", "JustCall API", "Pipedrive CRM", "Google Sheets", "Slack"]
 featured: true
-cover: /img/projects/justcall-campaigner/ui.png
 links:
   github: "https://github.com/johnfritzel/cm-text-automation-tool"
   demo: null
@@ -70,6 +69,8 @@ channel mention, the volume sent, the sending number, and the script, ready to
 copy or post to one or more Slack channels. Each sender number can be mapped to
 the channels it should report to, so the right team sees the right recap
 automatically.
+
+![A JustCall Campaigner recap posted to Slack: a Text Campaign Execution Summary listing the target segment, volume processed, outbound sender, and the script that was sent.](/img/projects/justcall-campaigner/slack-recap.png)
 
 The tool also connects to Pipedrive CRM to pull deal IDs, tying each text back to
 the deal it belongs to for the team's pooling-order workflow.

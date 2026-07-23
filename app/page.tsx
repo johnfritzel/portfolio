@@ -22,8 +22,13 @@ export default function Home() {
 
       <section className="section" id="projects">
         <div className="section-inner reveal">
-          <h2 className="section-heading">Selected Work</h2>
-          <ProjectGrid projects={showcase} />
+          <div className="section-head">
+            <h2 className="section-heading">Selected Work</h2>
+            <Link href="/projects" className="section-head-link">
+              View all {projects.length} projects{' '}
+              <span className="arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
 
           <nav className="projects-topic-nav" aria-label="Browse all work by area">
             {groups.map((group) => (
@@ -38,10 +43,19 @@ export default function Home() {
             ))}
           </nav>
 
-          <Link href="/projects" className="btn btn-secondary projects-view-all-btn">
-            View all {projects.length} projects{' '}
-            <span className="arrow" aria-hidden="true">→</span>
-          </Link>
+          <ProjectGrid projects={showcase} />
+
+          <div className="projects-cta-row">
+            <a
+              href="https://github.com/johnfritzel"
+              target="_blank"
+              rel="noopener"
+              className="btn btn-secondary projects-view-all-btn"
+            >
+              Explore my Data Engineering &amp; Analytics projects here{' '}
+              <span className="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </section>
 

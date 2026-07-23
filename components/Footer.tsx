@@ -6,7 +6,7 @@ export default function Footer() {
         <p className="footer-invite">
           For work opportunities, technical collaborations, and other inquiries, reach out at:
         </p>
-        <a className="footer-email" href="mailto:macalisangjf@gmail.com">
+        <a className="footer-email" href="mailto:macalisangjf@gmail.com" spellCheck={false}>
           macalisangjf@gmail.com
         </a>
         <div className="footer-links">

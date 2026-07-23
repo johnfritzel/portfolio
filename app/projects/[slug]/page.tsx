@@ -31,20 +31,23 @@ export default async function ProjectPage({ params }: Params) {
   const { content } = await compileMDX({ source: project.content });
   const { links } = project;
 
-  // Repos are private by default; only link out to GitHub when explicitly public.
+  // Repos are private by default; the GitHub link is marked "(private)" unless the
+  // project opts in with links.githubPublic.
   const anchors: Array<{ href: string; label: string }> = [];
   if (links?.demo) anchors.push({ href: links.demo, label: 'View live demo →' });
-  if (links?.github && links.githubPublic)
-    anchors.push({ href: links.github, label: 'View on GitHub →' });
+  if (links?.github)
+    anchors.push({
+      href: links.github,
+      label: links.githubPublic ? 'View on GitHub →' : 'View on GitHub (private) →',
+    });
   if (links?.video) anchors.push({ href: links.video, label: 'Watch video →' });
 
-  const showPrivateRepo = Boolean(links?.github) && !links?.githubPublic;
-  const hasLinks = anchors.length > 0 || showPrivateRepo;
+  const hasLinks = anchors.length > 0;
 
   return (
     <main>
       <div className="section-inner project-detail-header">
-        <Link href="/#projects" className="project-back-link">
+        <Link href="/projects" className="project-back-link">
           ← Back to projects
         </Link>
         <p className="project-detail-category">{labelFor(project.category)}</p>
@@ -63,30 +66,6 @@ export default async function ProjectPage({ params }: Params) {
                 {link.label}
               </a>
             ))}
-            {showPrivateRepo && (
-              <span
-                className="project-link-private"
-                title="Source is in a private repository. Available on request."
-              >
-                <svg
-                  className="lock-icon"
-                  viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="4" y="11" width="16" height="10" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                </svg>
-                Private repository
-                <span className="project-link-private-note"> · available on request</span>
-              </span>
-            )}
           </div>
         )}
       </div>

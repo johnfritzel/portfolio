@@ -87,10 +87,20 @@ export default function GitHubActivity() {
 
   return (
     <div className="gh-card">
-      <div className="gh-inner">
-        <p className="gh-total" id="gh-total">
+      <div className="gh-header">
+        <a
+          className="gh-handle"
+          href="https://github.com/johnfritzel"
+          target="_blank"
+          rel="noopener"
+        >
+          @johnfritzel on GitHub
+        </a>
+        <span className="gh-total" id="gh-total">
           {chart ? `${chart.total.toLocaleString()} contributions in the last year` : ''}
-        </p>
+        </span>
+      </div>
+      <div className="gh-inner">
         <div className="gh-wrap">
           {!chart && (
             <a

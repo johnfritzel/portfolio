@@ -14,7 +14,7 @@ export default function Hero() {
         />
         <h1 className="hero-name">John Fritzel Macalisang</h1>
         <p className="hero-title">
-          <span className="hero-title-role">AI Solutions Engineer</span>
+          <span className="hero-title-role">AI Solutions Architect</span>
         </p>
         <p className="hero-tagline">
           Building automation systems and data pipelines that eliminate repetitive work and

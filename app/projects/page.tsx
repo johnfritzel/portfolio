@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ProjectSections from '@/components/ProjectSections';
 import Reveal from '@/components/Reveal';
+import HashScroll from '@/components/HashScroll';
 import { getAllProjects } from '@/lib/projects';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function ProjectsPage() {
   return (
     <main id="top">
       <Reveal />
+      <HashScroll />
 
       <section className="section" id="projects">
         <div className="section-inner reveal">

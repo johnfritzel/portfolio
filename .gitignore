@@ -1,6 +1,32 @@
-.vercel
-.next
+# dependencies
 node_modules
+
+# next.js
+.next
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# deployment
+.vercel
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# os / editor
+.DS_Store
+
+# local tooling / ai-assistant setup
 .superpowers/
+.claude/
+CLAUDE.md
+
+# internal planning + spec docs
+docs/
+
+.agents
